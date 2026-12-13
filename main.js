@@ -502,7 +502,7 @@ function chaptersOf(document, sourceId) {
       title: truncate(item.title, 128),
       currentEpisode: item.nid,
       videoUrl: "heitao-player://" + key,
-      pageUrl: siteBaseUrl + "/index.php/vod/player/id/" + sourceId + "/nid/" + item.nid + "/sid/" + item.sid + ".html",
+      playPage: siteBaseUrl + "/index.php/vod/player/id/" + sourceId + "/nid/" + item.nid + "/sid/" + item.sid + ".html",
       referer: siteBaseUrl + "/",
     };
   });
@@ -709,7 +709,7 @@ module.exports = {
     if (!numericIdPattern.test(sourceId) || !task.chapter.id.startsWith(prefix)) {
       throw new Error("黑桃播放分集信息无效，请刷新详情");
     }
-    const episode = separateEpisode(task.chapter.id.slice(prefix.length)) || playerId(task.chapter.pageUrl);
+    const episode = separateEpisode(task.chapter.id.slice(prefix.length)) || playerId(task.chapter.playPage);
     if (!episode) {
       throw new Error("黑桃播放分集信息无效，请刷新详情");
     }
